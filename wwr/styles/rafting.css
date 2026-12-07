@@ -1,4 +1,72 @@
-/* ===== Contact Us page: paste at the bottom of rafting.css ===== */
+/* ---------- Footer: text centered, icons right ---------- */
+footer {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  padding: 22px 32px;
+  background-color: var(--primary-color);
+  border: 1px solid var(--line-color);
+}
+
+footer p {
+  flex: 1;
+  text-align: center;
+}
+
+.socialmedia {
+  display: flex;
+  gap: 10px;
+}
+
+.socialmedia a {
+  text-decoration: none;
+}
+
+.socialmedia img {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 800px) {
+  header {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+  header nav a {
+    padding: 8px 2px;
+    font-size: 0.85rem;
+  }
+  h1 {
+    position: static;
+    font-size: 1.6rem;
+  }
+  .hero article {
+    position: relative;
+    top: auto;
+    transform: none;
+    left: auto;
+    right: auto;
+    margin: 0;
+  }
+  .history {
+    grid-template-columns: 1fr;
+  }
+  .history img {
+    max-width: 260px;
+    justify-self: center;
+  }
+  .adventure {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
 .contact-layout *, .team { box-sizing: border-box; }
 
 .contact-intro { text-align: center; margin: 20px 0 30px; }
