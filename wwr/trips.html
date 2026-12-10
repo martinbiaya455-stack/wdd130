@@ -21,49 +21,71 @@
         </nav>
     </header>
 
-    <section class="hero small" style="--img:url(images/rapids.jpg)">
-        <h1>Choose Your Trip</h1>
-        <p>Pick a river, a campsite, or a rapid</p>
-    </section>
-    <section class="wrap">
-        <div class="filters" role="group" aria-label="Filter trips">
-            <button data-f="all" aria-pressed="true">All</button><button data-f="rivers" aria-pressed="false">Rivers</button><button data-f="camping" aria-pressed="false">Camping</button><button data-f="rapids" aria-pressed="false">Rapids</button>
-        </div>
-        <div class="cards">
-            <article class="card2" data-t="rivers">
-                <div class="ph" style="--img:url(images/river.jpg)"></div>
-                <div class="t">
-                    <h3>Lazy River Float</h3>
-                    <p>A relaxed half-day float through quiet forest. Great for families.</p>
-                    <p class="price">$45 per person</p><a class="btn" href="contact.html?trip=Lazy+River+Float">Book</a>
-                </div>
+    <main>
+        <h1>Our Trips</h1>
+        <p><a href="contact.html">Ready to book or have questions? Contact us.</a></p>
+
+        <section class="trips">
+            <article>
+                <img src="images/river.svg" alt="Gentle river bend with green hills" width="300" height="150">
+                <h2>Lazy River Float</h2>
+                <p>A relaxed half-day float through quiet forest and open meadows. Perfect for families and first-timers who want scenery over splash.</p>
             </article>
-            <article class="card2" data-t="camping">
-                <div class="ph" style="--img:url(images/camping.jpg)"></div>
-                <div class="t">
-                    <h3>Riverside Camp Weekend</h3>
-                    <p>Two days on the water, one night under the stars, meals included.</p>
-                    <p class="price">$140 per person</p><a class="btn" href="contact.html?trip=Riverside+Camp+Weekend">Book</a>
-                </div>
+            <article>
+                <img src="images/camp.svg" alt="Riverside campsite at sunset" width="300" height="150">
+                <h2>Riverside Camp Weekend</h2>
+                <p>Two days on the water with one night under the stars. We set up camp, cook dinner over the fire, and paddle out again at sunrise.</p>
             </article>
-            <article class="card2" data-t="rapids">
-                <div class="ph" style="--img:url(images/rapids.jpg)"></div>
-                <div class="t">
-                    <h3>Class IV Rapids Run</h3>
-                    <p>Full-day whitewater for confident paddlers. Ages 14 and up.</p>
-                    <p class="price">$95 per person</p><a class="btn" href="contact.html?trip=Class+IV+Rapids+Run">Book</a>
-                </div>
+            <article>
+                <img src="images/rapids.svg" alt="Raft crashing through whitewater" width="300" height="150">
+                <h2>Class IV Rapids Run</h2>
+                <p>A full day of big waves and fast water for confident paddlers. Your guide coaches every rapid, so you hit each line together.</p>
             </article>
-            <article class="card2" data-t="rivers rapids">
-                <div class="ph" style="--img:url(images/valley.jpg)"></div>
-                <div class="t">
-                    <h3>Canyon Combo</h3>
-                    <p>Calm canyon stretches followed by a Class III finish.</p>
-                    <p class="price">$75 per person</p><a class="btn" href="contact.html?trip=Canyon+Combo">Book</a>
-                </div>
-            </article>
-        </div>
-    </section>
+        </section>
+
+        <table>
+            <caption>All available trips</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Trip</th>
+                    <th scope="col">Difficulty</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Minimum age</th>
+                    <th scope="col">Price per person</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Lazy River Float</td>
+                    <td>Class I-II</td>
+                    <td>4 hours</td>
+                    <td>5</td>
+                    <td>$45</td>
+                </tr>
+                <tr>
+                    <td>Canyon Combo</td>
+                    <td>Class II-III</td>
+                    <td>6 hours</td>
+                    <td>10</td>
+                    <td>$75</td>
+                </tr>
+                <tr>
+                    <td>Class IV Rapids Run</td>
+                    <td>Class IV</td>
+                    <td>8 hours</td>
+                    <td>14</td>
+                    <td>$95</td>
+                </tr>
+                <tr>
+                    <td>Riverside Camp Weekend</td>
+                    <td>Class II-III</td>
+                    <td>2 days</td>
+                    <td>8</td>
+                    <td>$140</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
     <script>
         const btns = document.querySelectorAll('.filters button'), cards = document.querySelectorAll('.card2');
         function show(f) { btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); cards.forEach(c => c.hidden = !(f === 'all' || c.dataset.t.split(' ').includes(f))) }
@@ -71,7 +93,12 @@
         const t = new URLSearchParams(location.search).get('type'); if (t) show(t);
     </script>
     <footer>
-        <div><span>Dry Oar &copy; 2026 - Martin Biaya Mutombo</span><a href="about.html">About</a><a href="contact.html">Contact Us</a><span class="soc"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Twitter">t</a><a href="#" aria-label="Instagram">in</a></span></div>
+        <p>&copy; 2026 | Wild Water Rafting | Martin Biaya Mutombo</p>
+        <nav class="socialmedia">
+            <a href="https://www.facebook.com/"><img src="images/facebook.svg" alt="Facebook"></a>
+            <a href="https://www.linkedin.com/"><img src="images/linkedin.svg" alt="LinkedIn"></a>
+            <a href="https://www.instagram.com/"><img src="images/instagram.svg" alt="Instagram"></a>
+        </nav>
     </footer>
 </body>
 
