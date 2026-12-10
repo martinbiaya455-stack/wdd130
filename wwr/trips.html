@@ -86,12 +86,7 @@
             </tbody>
         </table>
     </main>
-    <script>
-        const btns = document.querySelectorAll('.filters button'), cards = document.querySelectorAll('.card2');
-        function show(f) { btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); cards.forEach(c => c.hidden = !(f === 'all' || c.dataset.t.split(' ').includes(f))) }
-        btns.forEach(b => b.onclick = () => show(b.dataset.f));
-        const t = new URLSearchParams(location.search).get('type'); if (t) show(t);
-    </script>
+
     <footer>
         <p>&copy; 2026 | Wild Water Rafting | Martin Biaya Mutombo</p>
         <nav class="socialmedia">
