@@ -98,6 +98,16 @@ h1 {
   position: absolute;
   top: 0;
   width: 100%;
+  padding: 16px 14px;
+  text-align: center;
+  font-family: var(--body-font);
+  font-size: 2rem;
+  font-weight: normal;
+  background-color: var(--overlay-color);
+  color: var(--accent1-color);
+  position: absolute;
+  top: 0;
+  width: 100%;
   background-color: var(--overlay-color);
 }
 
