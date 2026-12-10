@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trips | Wild Water Rafting</title>
+    <meta name="description" content="Discover Wild Water Rafting: our story, our mission, and the thrilling river adventures that await you.">
+    <meta name="author" content="Martin Biaya Mutombo">
+    <link rel="stylesheet" href="styles/rafting.css">
+</head>
+
+<body>
+    <header>
+        <img src="images/logo.png" alt="Wild Water Rafting logo">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="trips.html">Trips</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <section class="hero small" style="--img:url(images/rapids.jpg)">
+        <h1>Choose Your Trip</h1>
+        <p>Pick a river, a campsite, or a rapid</p>
+    </section>
+    <section class="wrap">
+        <div class="filters" role="group" aria-label="Filter trips">
+            <button data-f="all" aria-pressed="true">All</button><button data-f="rivers" aria-pressed="false">Rivers</button><button data-f="camping" aria-pressed="false">Camping</button><button data-f="rapids" aria-pressed="false">Rapids</button>
+        </div>
+        <div class="cards">
+            <article class="card2" data-t="rivers">
+                <div class="ph" style="--img:url(images/river.jpg)"></div>
+                <div class="t">
+                    <h3>Lazy River Float</h3>
+                    <p>A relaxed half-day float through quiet forest. Great for families.</p>
+                    <p class="price">$45 per person</p><a class="btn" href="contact.html?trip=Lazy+River+Float">Book</a>
+                </div>
+            </article>
+            <article class="card2" data-t="camping">
+                <div class="ph" style="--img:url(images/camping.jpg)"></div>
+                <div class="t">
+                    <h3>Riverside Camp Weekend</h3>
+                    <p>Two days on the water, one night under the stars, meals included.</p>
+                    <p class="price">$140 per person</p><a class="btn" href="contact.html?trip=Riverside+Camp+Weekend">Book</a>
+                </div>
+            </article>
+            <article class="card2" data-t="rapids">
+                <div class="ph" style="--img:url(images/rapids.jpg)"></div>
+                <div class="t">
+                    <h3>Class IV Rapids Run</h3>
+                    <p>Full-day whitewater for confident paddlers. Ages 14 and up.</p>
+                    <p class="price">$95 per person</p><a class="btn" href="contact.html?trip=Class+IV+Rapids+Run">Book</a>
+                </div>
+            </article>
+            <article class="card2" data-t="rivers rapids">
+                <div class="ph" style="--img:url(images/valley.jpg)"></div>
+                <div class="t">
+                    <h3>Canyon Combo</h3>
+                    <p>Calm canyon stretches followed by a Class III finish.</p>
+                    <p class="price">$75 per person</p><a class="btn" href="contact.html?trip=Canyon+Combo">Book</a>
+                </div>
+            </article>
+        </div>
+    </section>
+    <script>
+        const btns = document.querySelectorAll('.filters button'), cards = document.querySelectorAll('.card2');
+        function show(f) { btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); cards.forEach(c => c.hidden = !(f === 'all' || c.dataset.t.split(' ').includes(f))) }
+        btns.forEach(b => b.onclick = () => show(b.dataset.f));
+        const t = new URLSearchParams(location.search).get('type'); if (t) show(t);
+    </script>
+    <footer>
+        <div><span>Dry Oar &copy; 2026 - Martin Biaya Mutombo</span><a href="about.html">About</a><a href="contact.html">Contact Us</a><span class="soc"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Twitter">t</a><a href="#" aria-label="Instagram">in</a></span></div>
+    </footer>
+</body>
+
+</html>
