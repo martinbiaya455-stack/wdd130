@@ -267,7 +267,16 @@ footer p {
 .contact-layout *, .team { box-sizing: border-box; }
 
 .contact-intro { text-align: center; margin: 20px 0 30px; }
-.contact-intro h1 { margin: 0 0 8px; font-size: 2rem; font-weight: 400; color: #000; }
+.contact-intro h1 {
+  position: static;
+  width: auto;
+  padding: 0;
+  margin: 0 0 8px;
+  font-size: 2rem;
+  font-weight: 400;
+  color: #000;
+  background-color: transparent;
+}
 .contact-intro address { font-style: normal; font-weight: 700; font-size: 1.1rem; line-height: 1.45; }
 .contact-intro address a { color: #000; text-decoration: none; }
 
